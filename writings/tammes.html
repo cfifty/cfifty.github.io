@@ -1,0 +1,184 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>The Tammes Problem for n=9 Points and d=4 Dimensions</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" href="../assets/css/main.css"/>
+    <link rel="stylesheet" href="../assets/css/custom.css"/>
+    <style>
+        .tammes figure {
+            margin: 0 0 3em 0;
+        }
+
+        .tammes figure img,
+        .tammes figure video {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        .tammes figure.narrow img,
+        .tammes figure.narrow video {
+            max-width: 26em;
+        }
+
+        .tammes pre code {
+            font-size: 0.8em;
+            line-height: 1.6em;
+        }
+    </style>
+</head>
+<body class="is-preload">
+
+<!-- Header -->
+<header id="header">
+    <div class="inner">
+        <a href="../index.html" class="image avatar"><img src="../images/main.jpg" alt=""/></a>
+        <p><i>If you can't reach the stars</i>, <br/>
+            <i>then raise the earth</i>.</p>
+        <div class="line-break"></div>
+        <nav id="sidebar">
+            <ul>
+                <li><a href="../index.html#timeline-section">About</a></li>
+                <li><a href="../index.html#research-highlights">Writings</a></li>
+                <li><a href="../index.html#publications">Publications</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="../index.html#misc">Misc.</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Main -->
+<div id="main">
+    <section class="blog-content tammes">
+        <header class="major">
+            <h1>The Tammes Problem for n=9 Points and d=4 Dimensions</h1>
+        </header>
+
+        <p>This post summarizes my Twitter thread <a href="https://x.com/fifty_chris/status/2127544884135620945">https://x.com/fifty_chris/status/2127544884135620945</a>; it is reproduced below verbatium.</p>
+
+        <p>I pointed Fable 5.1 and 5.2 at the Tammes problem (posed in 1930); we solved it for n=9 points and d=4 dimensions.</p>
+        <p>We (read: humanity) had a sense of the solution since the 1990s (Sloane et al., 1994), but proving the solution is optimal &amp; unique has been challenging.</p>
+        <figure class="narrow">
+            <video autoplay loop muted playsinline poster="../images/tammes/01.jpg" width="600" height="600">
+                <source src="../images/tammes/01.mp4" type="video/mp4"/>
+            </video>
+        </figure>
+
+        <p>I love this problem because the framing is so simple: “how do you place n points on a circle in d dimensions so that the minimum distance between any two points is maximized”, yet adding a single additional point can completely change the solution.</p>
+        <figure>
+            <img src="../images/tammes/02.jpg" width="1600" height="900" loading="lazy" alt=""/>
+        </figure>
+
+        <p>When n = d+1, the solution is always a d-simplex (i.e. a triangle in d dimensions), and for n &lt; d +1, it’s the simplex in an (n-1)-dimensional subspace. For d+2 &lt;= n &lt;= 2d, an optimal arrangement is to place each point along one axis at ±1.</p>
+        <figure>
+            <img src="../images/tammes/03.jpg" width="1600" height="900" loading="lazy" alt=""/>
+        </figure>
+
+        <p>With n &gt;= 2d+1, that pattern disappears. Crowding is asymmetric and adding another point can completely change the packing. In 3d, 8 points form a twisted cube, 9 form a capped prism, and 12 form an icosahedron.</p>
+        <figure>
+            <img src="../images/tammes/04.jpg" width="1600" height="900" loading="lazy" alt=""/>
+        </figure>
+
+        <p>But maybe there’s something special about the n = 2d + 1 case. Ballinger, Cohn, et al., 2009 conjectured that it actually follows the consistent pattern of a single point at the pole, and then two (d-1)-simplices stacked below it, each pointing in opposite directions.</p>
+        <figure class="narrow">
+            <img src="../images/tammes/05.jpg" width="2400" height="2600" loading="lazy" alt=""/>
+        </figure>
+
+        <p>For n=9 and d=4, the best known minimum distance is ~80.68°. A better solution must be at least this good, so each point cannot have more than 1 “nearly opposite partner”. Because we have an odd number of points; at least one point *must not* have a nearly opposite partner.</p>
+        <figure>
+            <img src="../images/tammes/06.png" width="3200" height="1800" loading="lazy" alt=""/>
+        </figure>
+
+        <p>We’ll designate that point as the pole and orientate the sphere so it’s “at the top”. This forms two spherical caps: one at the top centered on the pole and the other antipodal to it. The remaining 8 points must be somewhere within the band between these two caps.</p>
+        <figure>
+            <img src="../images/tammes/07.jpg" width="3200" height="1800" loading="lazy" alt=""/>
+        </figure>
+
+        <p>Within this band, the farther we move from the equator, the more “squeezed” points become. For example, at 135° from the pole in 3d, placing 4 points in a 2d slice at a right angle places neighbors 60° apart. Moving this to 113.7° from the pole places them at 80.68° apart.</p>
+        <figure>
+            <img src="../images/tammes/08.jpg" width="3200" height="1800" loading="lazy" alt=""/>
+        </figure>
+
+        <p>So after 113.7°, points must be more than 90° around the axis to remain at least 80.68° apart from each other. In 4d, at most 4 points can do that (forming a tetrahedron), so there are either 0, 1, 2, 3, or 4 points in this “low zone”.</p>
+        <figure>
+            <img src="../images/tammes/09.jpg" width="3200" height="1800" loading="lazy" alt=""/>
+        </figure>
+
+        <p>This is our reduction: any arrangement of points on the sphere with minimum distance at least 80.68 must place between 0 to 4 points in the “low zone”. And we can use a computer program to exhaustively check each individual case.</p>
+        <figure>
+            <img src="../images/tammes/10.jpg" width="1600" height="900" loading="lazy" alt=""/>
+        </figure>
+
+        <p>We check each case by representing each point as a 4-dimension coordinate in our orientation. The pole is set to (0, 0, 0, 1) and our goal is to find the remaining 32 coordinates (4 per point).</p>
+        <figure>
+            <img src="../images/tammes/11.png" width="3200" height="1800" loading="lazy" alt=""/>
+        </figure>
+
+        <p>This range of values form a grid of intervals. For a given interval, we can check if the span of points it covers has minimum distance less than 80.68° using interval arithmetic. If so, delete it. If we can’t tell, split the interval in half.</p>
+        <figure>
+            <img src="../images/tammes/12.png" width="3200" height="1120" loading="lazy" alt=""/>
+        </figure>
+
+        <p>After ~1.6 billion iterations, only one small box in our search grid is left. For the intervals within this box, we can show that no other arrangement works.</p>
+        <figure>
+            <img src="../images/tammes/13.png" width="3200" height="1800" loading="lazy" alt=""/>
+        </figure>
+
+        <p>We call the solution a “capped tetrahedral antiprism” because the 8 non-pole points form two stacked tetrahedra facing in opposite directions. The pole point is centered above the top one, capping it.</p>
+        <figure class="narrow">
+            <img src="../images/tammes/14.png" width="3200" height="2400" loading="lazy" alt=""/>
+        </figure>
+
+        <h2>Lean</h2>
+
+        <p>The proof is written in Lean 4; here is a link to <a href="https://github.com/cfifty/cfifty.github.io/tree/master/tammes94">the lean and search code</a>. <a href="https://github.com/cfifty/cfifty.github.io/blob/master/tammes94/lean/TammesLean/Main.lean">main.lean</a> presents three theorems:</p>
+
+        <pre><code>theorem tammes_bound (p : Fin 9 → E4) (hp : ∀ i, ‖p i‖ = 1) :
+    ∃ i j, i ≠ j ∧ cstar ≤ ⟪p i, p j⟫
+
+theorem tammes_attained :
+    (∀ i, ‖optConfig i‖ = 1) ∧ ∀ i j, i ≠ j → ⟪optConfig i, optConfig j⟫ ≤ cstar
+
+theorem tammes_unique (p : Fin 9 → E4) (hp : ∀ i, ‖p i‖ = 1)
+    (hpair : ∀ i j, i ≠ j → ⟪p i, p j⟫ ≤ cstar) :
+    ∃ σ : Equiv.Perm (Fin 9), ∀ i j, ⟪p i, p j⟫ = ⟪optConfig (σ i), optConfig (σ j)⟫</code></pre>
+
+        <p>These results and views are my own and are not endorsed by my employer.</p>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer id="footer">
+    <div class="inner">
+        <ul class="icons">
+            <li><a href="https://twitter.com" class="icon brands fa-twitter" target="_blank"><span
+                    class="label">Twitter</span></a></li>
+            <li><a href="https://github.com/cfifty" class="icon brands fa-github" target="_blank"><span class="label">Github</span></a>
+            </li>
+            <li><a href="mailto:cjf92@cornell.edu" class="icon solid fa-envelope"><span class="label">Email</span></a>
+            </li>
+        </ul>
+        <ul class="copyright">
+            <li>&copy; Chris Fifty</li>
+            <li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+        </ul>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="../assets/js/jquery.min.js"></script>
+<script src="../assets/js/jquery.poptrox.min.js"></script>
+<script src="../assets/js/browser.min.js"></script>
+<script src="../assets/js/breakpoints.min.js"></script>
+<script src="../assets/js/jquery.scrollex.min.js"></script>
+<script src="../assets/js/jquery.scrolly.min.js"></script>
+<script src="../assets/js/util.js"></script>
+<script src="../assets/js/main.js"></script>
+
+</body>
+</html>

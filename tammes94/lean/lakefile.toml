@@ -1,0 +1,15 @@
+name = "TammesLean"
+defaultTargets = ["TammesLean"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "TammesLean"
+
+# Compiled to native code so that `native_decide` runs the search fast.
+[[lean_lib]]
+name = "TammesSearch"
+precompileModules = true
